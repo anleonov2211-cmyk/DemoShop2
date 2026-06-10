@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Дизайн-токены ─────────────────────────────────────────────── */
+:root {
+  /* брендовые цвета подменяются из «Настроек бренда» (white-label) */
+  --brand: #22d3ee;
+  --brand-2: #6366f1;
+
+  --bg: #07090f;
+  --surface: #0c111c;
+  --card: #111827;
+  --card-2: #16203200;
+  --glass: rgba(13, 18, 30, 0.72);
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --muted: #8b97ab;
+  --success: #34d399;
+  --danger: #fb7185;
+  --warn: #fbbf24;
+  color-scheme: dark;
+}
+
+.light {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --glass: rgba(255, 255, 255, 0.8);
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --text: #0f172a;
+  --muted: #5d6b81;
+  --success: #059669;
+  --danger: #e11d48;
+  --warn: #d97706;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Утилиты бренда ────────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+  .text-brand {
+    color: var(--brand);
+  }
+  .bg-brand-grad {
+    background-image: linear-gradient(135deg, var(--brand), var(--brand-2));
+  }
+  .text-brand-grad {
+    background-image: linear-gradient(135deg, var(--brand), var(--brand-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .border-brand {
+    border-color: var(--brand);
+  }
+  .glow-brand {
+    box-shadow: 0 8px 32px -8px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* ── Анимации ──────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes grow-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.anim-fade-up { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-fade-in { animation: fade-in 0.4s ease both; }
+.anim-toast { animation: toast-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-float { animation: float-slow 6s ease-in-out infinite; }
+.anim-pop { animation: pop 0.35s ease; }
+.anim-bar { animation: grow-bar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: bottom; }
+
+/* плавная смена темы */
+body, header, footer, .glass {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
